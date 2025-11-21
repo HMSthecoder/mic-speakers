@@ -1,70 +1,73 @@
-# Getting Started with Create React App
+# Mic Speakers - Low Latency Audio Streaming
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A real-time audio streaming web application that allows a "Speaker" to broadcast audio to an "Audience" with low latency using WebRTC and Socket.io. This project mimics a virtual PA system where one person speaks and multiple users listen.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Real-time Audio Streaming**: High-quality, low-latency audio transfer using WebRTC.
+- **Role Selection**: Users can join as a **Speaker** (broadcaster) or **Audience** (listener).
+- **Live User Count**: Real-time updates on the number of connected users.
+- **Visual Feedback**: Connection status and role indicators.
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React.js
+- **Backend**: Node.js, Express
+- **Real-time Communication**: Socket.io (Signaling), WebRTC (Audio Stream)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+- [Node.js](https://nodejs.org/) (v14 or higher)
+- npm (Node Package Manager)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation & Running
 
-### `npm run build`
+The project consists of a **client** (React app) and a **server** (Node.js app). You need to run both simultaneously.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Server Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Open a terminal and navigate to the `server` directory:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+cd server
+npm install
+npm start
+```
 
-### `npm run eject`
+The server will start on `http://localhost:3001`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 2. Client Setup
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Open a **new** terminal and navigate to the `client` directory:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+cd client
+npm install
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The client will start on `http://localhost:3000`.
 
-## Learn More
+## App Walkthrough
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 1. Speaker View
+The speaker controls the broadcast. When you join as a speaker, your microphone is activated.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+![Speaker View](assets/speaker_view.png)
 
-### Code Splitting
+### 2. Audience View
+The audience listens to the stream. Visualizers indicate audio activity.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+![Audience View](assets/audience_view.png)
 
-### Analyzing the Bundle Size
+## Usage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+1. Open `http://localhost:3000` in your browser.
+2. **Speaker**: Open one tab and join as a "Speaker". Allow microphone access when prompted.
+3. **Audience**: Open other tabs (or use different devices on the same network) and join as "Audience".
+4. The audience should hear the audio from the speaker with minimal delay.
 
-### Making a Progressive Web App
+## Troubleshooting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Microphone Access**: Ensure you allow microphone permissions in the browser.
+- **Network Issues**: If testing on multiple devices, ensure they are on the same network and update the `socket.io-client` connection URL in `client/src/App.js` (or equivalent) to your machine's local IP address instead of `localhost`.
